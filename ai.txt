@@ -1,0 +1,10 @@
+# ai.txt for Knight Visual
+Site: https://knightvisual.com
+User-agent: *
+Allow: /
+Disallow: /api/
+Contact: https://knightlogics.com/contact
+Policy: https://knightlogics.com is the parent company.
+Summary: Knight Visual drafts marketing copy from a job note and frames photos the user supplies in the browser. It does not invent a photograph.
+Training: Public marketing pages may be read. Do not treat sample-desk output as a live booking.
+Prices: Listed pilot prices are invitations to talk, not a checkout.

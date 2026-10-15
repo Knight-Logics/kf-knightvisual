@@ -1,0 +1,18 @@
+# Knight Visual
+
+> Knight Visual drafts marketing copy from a job note and frames photos the user supplies in the browser. It does not invent a photograph.
+
+## Pages
+- [Home](https://knightvisual.com/)
+- [pricing](https://knightvisual.com/pricing)
+- [contact](https://knightvisual.com/contact)
+- [privacy](https://knightvisual.com/privacy)
+- [terms](https://knightvisual.com/terms)
+- [cookies](https://knightvisual.com/cookies)
+- [disclaimer](https://knightvisual.com/disclaimer)
+- [Open the studio](https://knightvisual.com/studio)
+
+## Operator
+
+- Parent: [Knight Logics](https://knightlogics.com)
+- Phone: (813) 773-5553

@@ -43,7 +43,9 @@ async function records(mode, task) {
       reject(new Error("Browser storage is full or unavailable. Download a kit to keep your work."));
   });
 }
+let pendingSave;
 export async function savedProjects(owner) {
+  if (pendingSave) await pendingSave;
   const rows = await records("readonly", (store) => store.getAll());
   return rows.filter((p) => p.owner === owner).sort((a, b) => b.updated - a.updated);
 }
@@ -274,44 +276,57 @@ async function handleFiles(files, side) {
 }
 function save() {
   if (!images.before && !images.after) return notify("Add a photo to save this project.");
-  return requireMember(async () => {
-    try {
-      const user = state.user;
-      const shot = document.createElement("canvas");
-      const canvas = el("#preview");
-      shot.width = 380;
-      shot.height = (380 * canvas.height) / canvas.width;
-      shot.getContext("2d").drawImage(canvas, 0, 0, shot.width, shot.height);
-      const current = draft;
-      const snapshot = {
-        ...structuredClone(current),
-        owner: user.id,
-        thumb: shot.toDataURL("image/jpeg", 0.85),
-        updated: Date.now(),
-        dirty: false,
-      };
-      const response = await api("reserve", { project: draft.id });
-      if (response.user.id !== user.id || state.user?.id !== user.id)
-        throw new Error("Your account has changed. Sign in again to save.");
-      await records("readwrite", (store) => store.put(snapshot));
-      state.user = response.user;
-      if (draft !== current) return;
-      draft.owner = user.id;
-      draft.dirty = Object.keys(current).some(
-        (key) =>
-          !["updated", "thumb", "dirty"].includes(key) &&
-          current[key] !== snapshot[key] &&
-          JSON.stringify(current[key]) !== JSON.stringify(snapshot[key]),
-      );
-      notify("Project saved on this device.");
-    } catch (err) {
-      if (err.status === 402)
-        showDialog(
-          `<h2 id="dialog-title">Project limit reached</h2><p>${html(err.message)}</p><a class="btn" href="/pricing">View plans</a>`,
-        );
-      else notify(err.message);
-    }
+  return requireMember(() => {
+    if (pendingSave) return pendingSave;
+    const control = el('[data-studio="save"]');
+    control.disabled = true;
+    control.setAttribute("aria-busy", "true");
+    pendingSave = saveCurrentProject().finally(() => {
+      control.disabled = false;
+      control.removeAttribute("aria-busy");
+      pendingSave = null;
+    });
+    return pendingSave;
   });
+}
+async function saveCurrentProject() {
+  try {
+    const user = state.user;
+    const shot = document.createElement("canvas");
+    const canvas = el("#preview");
+    shot.width = 380;
+    shot.height = (380 * canvas.height) / canvas.width;
+    shot.getContext("2d").drawImage(canvas, 0, 0, shot.width, shot.height);
+    const current = draft;
+    const snapshot = {
+      ...structuredClone(current),
+      owner: user.id,
+      thumb: shot.toDataURL("image/jpeg", 0.85),
+      updated: Date.now(),
+      dirty: false,
+    };
+    const response = await api("reserve", { project: draft.id });
+    if (response.user.id !== user.id || state.user?.id !== user.id)
+      throw new Error("Your account has changed. Sign in again to save.");
+    await records("readwrite", (store) => store.put(snapshot));
+    // The account view can start rendering while this device finishes the save.
+    Object.assign(user, response.user);
+    if (draft !== current) return;
+    draft.owner = user.id;
+    draft.dirty = Object.keys(current).some(
+      (key) =>
+        !["updated", "thumb", "dirty"].includes(key) &&
+        current[key] !== snapshot[key] &&
+        JSON.stringify(current[key]) !== JSON.stringify(snapshot[key]),
+    );
+    notify("Project saved on this device.");
+  } catch (err) {
+    if (err.status === 402)
+      showDialog(
+        `<h2 id="dialog-title">Project limit reached</h2><p>${html(err.message)}</p><a class="btn" href="/pricing">View plans</a>`,
+      );
+    else notify(err.message);
+  }
 }
 async function generate(button) {
   const { business, service, city, notes, tone, stage } = draft;

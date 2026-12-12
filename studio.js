@@ -550,6 +550,8 @@ export async function installStudio() {
       }
       switch (studio) {
         case "library":
+            if (pendingSave) await pendingSave;
+            if (el("#dialog").open) break;
           requireMember(() => go("/account"));
           break;
         case "save":

@@ -1,6 +1,6 @@
 # Knight Visual
 
-> Knight Visual drafts marketing copy from a job note and frames photos the user supplies in the browser. It does not invent a photograph.
+> KnightVisual creates branded job graphics and editable captions on your device. Illustrative demonstration photos are generated with AI. Paid plans add saved project capacity and optional posting help.
 
 ## Pages
 - [Home](https://knightvisual.com/)

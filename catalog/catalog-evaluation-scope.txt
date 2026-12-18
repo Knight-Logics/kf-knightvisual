@@ -1,0 +1,21 @@
+KNIGHTVISUAL | CATALOG IMAGE EVALUATION
+Private worksheet. Nothing is sent. Keep originals and the audit ZIP in your approved storage. Do not add credentials, private URLs, or customer data.
+
+Platform or destination:
+Approximate total SKU count:
+Source of images and SKU mapping (supplier, PIM, own catalog, other):
+Actual issue (wrong variant, shared image, missing file, format or dimensions):
+One example SKU reference (optional, non-sensitive):
+Planned release date (optional):
+
+Choose a small representative batch, within 100 rows / 100 MB. Include normal items and hard cases.
+Rows scanned:
+Rows blocked or held:
+Format or dimensions corrected:
+Variant identity checked against original catalog (yes/no):
+Approved rows in ZIP:
+Manual workflow minutes:
+Trial workflow minutes:
+Remaining steps and owner:
+
+Go only when the required variants match what you intended, all blocked rows are resolved or held, and a separate platform import is verified. This ZIP is not a native Shopify import; Shopify uses platform-specific product CSV fields and accessible image URLs.
